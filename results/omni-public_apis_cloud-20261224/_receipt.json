@@ -1,0 +1,27 @@
+{
+  "id": "omni-public_apis_cloud-20261224",
+  "status": "ok",
+  "started_at": "2026-12-23T16:26:47+00:00",
+  "finished_at": "2026-12-23T16:26:47+00:00",
+  "duration_sec": 0.17,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code"
+    ]
+  },
+  "files": [
+    {
+      "path": "_result.json",
+      "bytes": 98
+    },
+    {
+      "path": "job.py",
+      "bytes": 1015
+    }
+  ],
+  "stdout_tail": "public apis <urlopen error [Errno -2] Name or service not known>\n",
+  "exit_code": 0
+}
