@@ -1,0 +1,20 @@
+{
+  "type": "python",
+  "id": "guard-upgrade_verify-20261227T145559-7b0a1f",
+  "timeout": 90,
+  "payload": {
+    "entry": "guard_job.py",
+    "code": "# -*- coding: utf-8 -*-\n\"\"\"云端资源卸载诊断（由本机脱敏指标驱动，零本机访问、零凭据）。\"\"\"\nimport json\nimport os\nimport time\nfrom pathlib import Path\n\nM = {\"kind\": \"upgrade_verify\", \"mem\": 52.0, \"cpu\": 30.0, \"disks\": {\"C:\": 84.3, \"D:\": 92.4}}\nOUT = Path(os.environ.get(\"CLOUD_RESULT_DIR\") or \".\")\nJOB_ID = os.environ.get(\"CLOUD_JOB_ID\") or \"guard-job\"\n\nmem = float(M.get(\"mem\", 0.0) or 0.0)\ncpu = float(M.get(\"cpu\", 0.0) or 0.0)\ndisks = M.get(\"disks\") or {}\ndmx = max([float(v or 0.0) for v in disks.values()] or [0.0])\n\ndef score(item, val, hi):\n    if val >= hi:\n        return 3\n    if val >= hi - 8:\n        return 2\n    if val >= hi - 18:\n        return 1\n    return 0\n\nload = score(\"mem\", mem, 85) + score(\"cpu\", cpu, 75) + score(\"disk\", dmx, 90)\npriority = \"P0\" if load >= 5 else (\"P1\" if load >= 3 else \"P2\")\nactions = []\nif dmx >= 85:\n    actions.append(\"磁盘接近上限：优先把批量扫描/渲染/索引类任务派往公开无限分钟 lane，禁止在本机放大写缓存\")\nif mem >= 75:\n    actions.append(\"内存偏高：优先迁移 Python/Node 批处理与报告生成，避免本机并发膨胀\")\nif cpu >= 70:\n    actions.append(\"CPU 偏高：把采集/清洗/统计/压测作业上云，本机仅保留 GUI 与登录态薄桥\")\nif not actions:\n    actions.append(\"资源处于安全区：维持 50 路空闲池，无需额外分流\")\n\nresult = {\n    \"job_id\": JOB_ID,\n    \"kind\": M.get(\"kind\", \"guard\"),\n    \"at_utc\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime()),\n    \"runner\": \"github-actions-ubuntu\",\n    \"metrics\": {\"mem\": mem, \"cpu\": cpu, \"disks\": disks},\n    \"load_score\": load,\n    \"priority\": priority,\n    \"recommended_lane_policy\": \"public_unlimited_minutes_first\",\n    \"actions\": actions,\n    \"privacy\": \"仅脱敏数值指标，无本机路径/凭据/进程命令行\",\n}\n(OUT / \"metrics.json\").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding=\"utf-8\")\nlines = [\n    \"# 云端资源卸载诊断报告 · \" + JOB_ID,\n    \"\",\n    \"- 类型：`%s` · 优先级：**%s** · 负载分：`%d`\" % (result[\"kind\"], priority, load),\n    \"- 运行器：GitHub Actions ubuntu-latest（真实云端执行）\",\n    \"- 脱敏指标：mem=%s%%, cpu=%s%%, disks=%s\" % (mem, cpu, json.dumps(disks, ensure_ascii=False)),\n    \"\",\n    \"## 建议动作\",\n]\nlines += [\"%d. %s\" % (i, a) for i, a in enumerate(actions, 1)]\nlines += [\"\", \"## 隐私与回执\", \"\", \"- \" + result[\"privacy\"], \"- 随 `_receipt.json` 回传 `C:/Users/mzy/AI-Hub/cloud-results/`\"]\n(OUT / \"REPORT.md\").write_text(\"\\\\n\".join(lines) + \"\\\\n\", encoding=\"utf-8\")\nprint(\"CLOUD GUARD DIAGNOSTIC OK\", JOB_ID, priority, load)\n",
+    "metrics": {
+      "kind": "upgrade_verify",
+      "mem": 52.0,
+      "cpu": 30.0,
+      "disks": {
+        "C:": 84.3,
+        "D:": 92.4
+      }
+    }
+  },
+  "created_at": "2026-12-27T06:55:59+00:00",
+  "created_by": "local-submit"
+}
