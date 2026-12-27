@@ -1,0 +1,21 @@
+{
+  "job_id": "guard-upgrade_verify-20261227T145559-7b0a1f",
+  "kind": "upgrade_verify",
+  "at_utc": "2026-12-27T06:56:19Z",
+  "runner": "github-actions-ubuntu",
+  "metrics": {
+    "mem": 52.0,
+    "cpu": 30.0,
+    "disks": {
+      "C:": 84.3,
+      "D:": 92.4
+    }
+  },
+  "load_score": 3,
+  "priority": "P1",
+  "recommended_lane_policy": "public_unlimited_minutes_first",
+  "actions": [
+    "磁盘接近上限：优先把批量扫描/渲染/索引类任务派往公开无限分钟 lane，禁止在本机放大写缓存"
+  ],
+  "privacy": "仅脱敏数值指标，无本机路径/凭据/进程命令行"
+}

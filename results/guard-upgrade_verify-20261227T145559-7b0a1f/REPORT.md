@@ -1,0 +1,1 @@
+# 云端资源卸载诊断报告 · guard-upgrade_verify-20261227T145559-7b0a1f\n\n- 类型：`upgrade_verify` · 优先级：**P1** · 负载分：`3`\n- 运行器：GitHub Actions ubuntu-latest（真实云端执行）\n- 脱敏指标：mem=52.0%, cpu=30.0%, disks={"C:": 84.3, "D:": 92.4}\n\n## 建议动作\n1. 磁盘接近上限：优先把批量扫描/渲染/索引类任务派往公开无限分钟 lane，禁止在本机放大写缓存\n\n## 隐私与回执\n\n- 仅脱敏数值指标，无本机路径/凭据/进程命令行\n- 随 `_receipt.json` 回传 `C:/Users/mzy/AI-Hub/cloud-results/`\n

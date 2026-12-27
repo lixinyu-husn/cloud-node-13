@@ -1,0 +1,33 @@
+{
+  "id": "guard-upgrade_verify-20261227T145559-7b0a1f",
+  "status": "ok",
+  "started_at": "2026-12-27T06:56:19+00:00",
+  "finished_at": "2026-12-27T06:56:19+00:00",
+  "duration_sec": 0.03,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "entry",
+      "code",
+      "metrics"
+    ]
+  },
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 600
+    },
+    {
+      "path": "guard_job.py",
+      "bytes": 2663
+    },
+    {
+      "path": "metrics.json",
+      "bytes": 607
+    }
+  ],
+  "stdout_tail": "CLOUD GUARD DIAGNOSTIC OK guard-upgrade_verify-20261227T145559-7b0a1f P1 3\n",
+  "exit_code": 0
+}
