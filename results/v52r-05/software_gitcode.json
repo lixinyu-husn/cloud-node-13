@@ -1,0 +1,1 @@
+{"lane": 5, "domain": "software_gitcode", "category": "software", "url": "https://api.gitcode.com/api/v5/search/repositories?q=%E5%BC%80%E6%BA%90&per_page=50&page=1", "count": 0, "error": "HTTP Error 401: Unauthorized", "errors": ["HTTP Error 401: Unauthorized", "HTTP Error 401: Unauthorized", "HTTP Error 401: Unauthorized"], "items": []}

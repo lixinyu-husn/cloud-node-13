@@ -1,0 +1,43 @@
+{
+  "id": "v52r-05",
+  "status": "ok",
+  "started_at": "2026-12-30T04:15:52+00:00",
+  "finished_at": "2026-12-30T04:15:55+00:00",
+  "duration_sec": 2.77,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code"
+    ]
+  },
+  "files": [
+    {
+      "path": "job.py",
+      "bytes": 14154
+    },
+    {
+      "path": "knowledge_wikipedia_fr.json",
+      "bytes": 58369
+    },
+    {
+      "path": "media_musicbrainz.json",
+      "bytes": 462
+    },
+    {
+      "path": "news_bbc.json",
+      "bytes": 10439
+    },
+    {
+      "path": "scholar_semanticscholar.json",
+      "bytes": 137874
+    },
+    {
+      "path": "software_gitcode.json",
+      "bytes": 340
+    }
+  ],
+  "stdout_tail": "DOMAIN knowledge_wikipedia_fr 193 \nDOMAIN news_bbc 28 \nDOMAIN media_musicbrainz 0 HTTP Error 503: Service Temporarily Unavailable\nDOMAIN scholar_semanticscholar 200 \nDOMAIN software_gitcode 0 HTTP Error 401: Unauthorized\n",
+  "exit_code": 0
+}
