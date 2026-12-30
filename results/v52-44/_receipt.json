@@ -1,9 +1,9 @@
 {
   "id": "v52-44",
   "status": "failed",
-  "started_at": "2026-12-30T03:37:40+00:00",
-  "finished_at": "2026-12-30T03:37:40+00:00",
-  "duration_sec": 0.1,
+  "started_at": "2026-12-30T03:39:04+00:00",
+  "finished_at": "2026-12-30T03:39:04+00:00",
+  "duration_sec": 0.05,
   "runner": "github-actions",
   "runner_os": "posix",
   "payload": {
