@@ -1,0 +1,23 @@
+{
+  "id": "v52-44",
+  "status": "failed",
+  "started_at": "2026-12-30T03:32:05+00:00",
+  "finished_at": "2026-12-30T03:32:05+00:00",
+  "duration_sec": 0.07,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code"
+    ]
+  },
+  "files": [
+    {
+      "path": "job.py",
+      "bytes": 10956
+    }
+  ],
+  "stdout_tail": "\n[stderr]\nTraceback (most recent call last):\n  File \"/home/runner/work/cloud-node-13/cloud-node-13/results/v52-44/job.py\", line 199, in <module>\n    SPEC = {\"domain\": \"software_modelscope\", \"category\": \"software\", \"base\": \"https://modelscope.cn/api/v1/models?PageSize=50&PageNumber={p}\", \"kind\": \"json_path\", \"path\": \"Data.Models\", \"regex\": {\"id\": \"Path\", \"title\": \"Name\", \"summary\": \"Description\", \"url\": \"Path\"}, \"fields\": {}, \"queries\": [\"models\"], \"pages\": 4, \"cloud\": true, \"bot\": false, \"prefix\": \"\", \"opts\": {}, \"note\": \"v51 404，云端重试\"}\n                                                                                                                                                                                                                                                                                                                                        ^^^^\nNameError: name 'true' is not defined. Did you mean: 'True'?\n",
+  "exit_code": 1
+}
