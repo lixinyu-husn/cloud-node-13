@@ -1,0 +1,21 @@
+{
+  "key_id": "K14",
+  "generation": 1,
+  "salt": "80dc4d3b4df5168767bda806f9d85589",
+  "owner_name": "mm",
+  "owner_uid": "2baa72b3-e314-4810-934d-13d8248bfd2d",
+  "base_fp": "c7a0eaf87543",
+  "server_repo": "lixinyu-husn/cloud-node-13",
+  "envelope": "keys/K14-gen1.enc",
+  "cron": "13 */2 * * *",
+  "concurrency_group": "eternal-K14",
+  "triad_group": "T05",
+  "triad_role": "B",
+  "peers": [
+    "K13",
+    "K15",
+    "K49",
+    "K50"
+  ],
+  "credential_status": "active"
+}
